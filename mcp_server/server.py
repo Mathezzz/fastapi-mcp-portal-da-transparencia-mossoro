@@ -1,14 +1,22 @@
 from typing import Optional
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from mcp.server.fastmcp import FastMCP
+import os
+import sys
+
+# Garantir que a raiz do repositório esteja no PYTHONPATH ao executar via stdio
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+from mcp.server.mcpserver import MCPServer
 
 from mcp_server.services.portal_client import PortalClient
 from mcp_server.services.obras_client import ObrasClient
 from mcp_server.services.sapl_client import SaplClient
 
-# Instância principal do Servidor MCP usando o SDK oficial
-mcp = FastMCP("PortalTransparenciaMossoro")
+# Instǽncia principal do Servidor MCP usando o SDK oficial (MCP v2)
+mcp = MCPServer("PortalTransparenciaMossoro")
 
 portal_client = PortalClient()
 obras_client = ObrasClient()

@@ -22,6 +22,19 @@ fastapi-mcp-portal-da-transparencia-mossoro/
 │   ├── requirements.txt
 │   └── README.md
 │
+├── deep_agent/               # Agente LangChain para benchmark comparativo (MCP vs FastAPI OpenAPI)
+│   ├── agent.py
+│   ├── run.py
+│   ├── test_questions.py
+│   ├── requirements.txt
+│   └── README.md
+│
+├── docs/evals/               # Resultados consolidados e execuções individuais (Q1..Q15)
+│   ├── README.md
+│   ├── baseline_deterministico.md
+│   └── runs/
+│
+├── .env.example              # Modelo de configuração de provedores LLM para o Deep Agent
 └── README.md                 # Guia comparativo e instrução de uso
 ```
 
@@ -36,6 +49,18 @@ fastapi-mcp-portal-da-transparencia-mossoro/
 | **Recursos de Contexto** | Endpoint `text/markdown` | `@mcp.resource("contexto://termos-orcamentarios")` |
 | **Transporte** | HTTP / JSON REST | `stdio` (IDE / Claude Desktop / Cursor) ou `sse` |
 | **Uso Indicado** | Agentes HTTP (DP Agent, LangChain HTTP Client) ou Frontends Web | Claude Desktop, Cursor, Agentes nativos com suporte MCP |
+
+---
+
+## 📊 Resultados do Benchmark (Evals)
+
+As duas abordagens foram avaliadas com um conjunto de 15 perguntas reais sobre o Portal da Transparência de Mossoró/RN (`deep_agent/test_questions.py`), utilizando `deepseek/deepseek-v4-flash` + **LLM-as-judge**:
+
+- **Custo de Contexto (Tools):** MCP Nativo (`16 tools`, `~726 tokens`) vs FastAPI OpenAPI (`17 tools`, `~1.257 tokens`) — **economia de ~42,2% em tokens de schema** no MCP.
+- **Acurácia (Golden Set):** Ambos atingiram **9/15 (60%)** de acerto exato na ferramenta esperada.
+- **Latência:** O MCP Nativo foi mais rápido em 12 das 15 perguntas.
+
+👉 Veja a tabela completa, tokens por pergunta e links para os 15 relatórios individuais em [docs/evals/README.md](docs/evals/README.md).
 
 ---
 
@@ -65,7 +90,7 @@ python server.py
       "transparencia-mossoro": {
         "command": "python",
         "args": [
-          "C:\\Users\\ander\\python\\fastapi-mcp-portal-da-transparencia-mossoro\\mcp_server\\server.py"
+          "/caminho/para/fastapi-mcp-portal-da-transparencia-mossoro/mcp_server/server.py"
         ]
       }
     }

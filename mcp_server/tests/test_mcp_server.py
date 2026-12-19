@@ -41,7 +41,8 @@ async def test_mcp_list_resources():
 async def test_mcp_call_tool_consultar_receitas():
     result = await mcp.call_tool("consultar_receitas_municipais", arguments={"exercicio": 2024, "mes": 1})
     assert result is not None
-    assert len(result) > 0
+    assert not getattr(result, "is_error", False)
+    assert getattr(result, "content", None)
 
 @pytest.mark.asyncio
 async def test_mcp_call_tool_obter_auditoria_despesa():
